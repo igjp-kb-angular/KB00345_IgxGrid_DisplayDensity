@@ -1,0 +1,20 @@
+<div style="max-width: 1200px; padding: 24px; margin: auto; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; gap: 8px">
+    <button type="button" (click)="densityCompact()">compact</button>
+    <button type="button" (click)="densityCosy()">cosy</button>
+    <button type="button" (click)="densityComfortable()">comfortable</button>
+  </div>
+
+  <igx-grid
+    [data]="data()"
+    primaryKey="ID"
+    [autoGenerate]="false"
+    width="1100px"
+    height="450px"
+    [style.--ig-size]="'var(--ig-size-' + size() + ')'"
+  >
+    @for (c of columns; track c.field) {
+      <igx-column [field]="c.field" [header]="c.headerText" [width]="c.width + 'px'"></igx-column>
+    }
+  </igx-grid>
+</div>
