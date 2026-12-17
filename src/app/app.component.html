@@ -1,0 +1,15 @@
+<div class="wrapper">
+  <button (click)="densityCompact()">compact</button>
+  <button (click)="densityCosy()">cosy</button>
+  <button (click)="densityComfortable()">comfortable</button>
+
+  <igx-grid #grid1 [data]="data"
+    [width]="'1100px'" [height]="'450px'"
+    [displayDensity]="density">
+      <igx-column *ngFor="let c of columns"
+            [field]="c.field"
+            [header]="c.headerText"
+            [width]="c.width">
+      </igx-column>
+  </igx-grid>
+</div>
